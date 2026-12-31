@@ -32,10 +32,13 @@ const SOCIALS = [
 
 const EASE = [0.16, 1, 0.3, 1];
 
-export default function FooterSection() {
+export default function FooterSection({ showCollective = true }) {
   const { navigate } = useRouter();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
+  const visibleNavLinks = showCollective
+    ? NAV_LINKS
+    : NAV_LINKS.filter((link) => link.href !== '#team');
 
   return (
     <footer className="bg-transparent relative z-10 overflow-hidden">
@@ -186,7 +189,7 @@ export default function FooterSection() {
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <nav className="flex flex-wrap gap-4 sm:gap-6">
-              {NAV_LINKS.map((link) => (
+              {visibleNavLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}

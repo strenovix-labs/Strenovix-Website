@@ -21,6 +21,9 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+// Temporarily disable "The Collective" section; set to true to re-enable
+const SHOW_COLLECTIVE = false;
+
 function AppContent() {
   useLenis();
   const { route } = useRouter();
@@ -45,9 +48,9 @@ function AppContent() {
             <AboutSection />
             <FeaturesSection />
             <WorkSection />
-            <TeamSection />
+            {SHOW_COLLECTIVE && <TeamSection />}
             <ContactSection prefilledEmail={prefilledEmail} />
-            <FooterSection />
+            <FooterSection showCollective={SHOW_COLLECTIVE} />
           </>
         );
       case 'services/app-dev':
