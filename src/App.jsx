@@ -22,6 +22,7 @@ import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Temporarily disable "The Collective" section; set to true to re-enable
+
 const SHOW_COLLECTIVE = false;
 
 function AppContent() {
